@@ -73,5 +73,8 @@ map(.x = 1:nrow(frms), .f = function(i){
   ## Checks: polygons without data, Excel rows without polygon
   mss <- shp$UM[is.na(shp$Hacienda)]
   if(length(mss) > 0){cat('UM in the shapefile without data in the Excel: ', paste(mss, collapse = ', '), '\n')}
+  nsh <- setdiff(tbl$UM, shp$UM)
+  if(length(nsh) > 0){cat('UM in the Excel without polygon: ', paste(nsh, collapse = ', '), '\n')}
+  
   
 })
