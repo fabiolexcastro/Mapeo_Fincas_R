@@ -42,3 +42,8 @@ frms <- tibble(shet = grep('^BD_', readxl::excel_sheets(path), value = T)) %>%
          shpe = fles[match(name, stri_trans_nfc(str_remove(basename(fles), '_UM\\.shp$')))],
          fout = glue('{dout}/{stri_trans_general(name, "Latin-ASCII")}_rcl.shp'))
 frms
+
+## Sheets without shapefile (should be empty)
+frms %>% filter(is.na(shpe))
+
+# Join and reclassify -----------------------------------------------------
