@@ -61,4 +61,11 @@ map(.x = 1:nrow(frms), .f = function(i){
            Fecha_Sue = as.Date(Fecha_Sue))
   tbl
   
+  ## Shapefile UM + join by UM
+  shp <- sf::st_read(frms$shpe[i], quiet = T) %>%
+    sf::st_zm() %>%
+    mutate(UM = str_squish(as.character(UM)))
+  shp
+  
+  
 })
