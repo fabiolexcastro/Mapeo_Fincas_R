@@ -70,5 +70,8 @@ map(.x = 1:nrow(frms), .f = function(i){
     left_join(tbl, by = 'UM')
   shp
   
+  ## Checks: polygons without data, Excel rows without polygon
+  mss <- shp$UM[is.na(shp$Hacienda)]
+  if(length(mss) > 0){cat('UM in the shapefile without data in the Excel: ', paste(mss, collapse = ', '), '\n')}
   
 })
