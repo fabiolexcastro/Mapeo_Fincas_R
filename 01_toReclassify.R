@@ -92,7 +92,7 @@ map(.x = 1:nrow(frms), .f = function(i){
     sf::st_as_sf() %>%
     dplyr::select(Hacienda, Lote, UM, Fecha_Fol, Fecha_Sue, all_of(as.vector(rbind(vrs, paste0(vrs, '_rcl')))))
   
-  ## Write (field names <= 10 characters: pH_sue_rcl is the longest)
+  ## Write
   sf::st_write(shp, frms$fout[i], append = F, quiet = T, layer_options = 'ENCODING=UTF-8')
   cat('Done!\n')
   return(shp)
