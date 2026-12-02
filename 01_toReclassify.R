@@ -78,7 +78,7 @@ map(.x = 1:nrow(frms), .f = function(i){
   
   ## Reclassify: findInterval gives the position of the class for each value
   vrs <- intersect(names(tbl), unique(rnge$vrbl))
-  
+  vrs  
   
   
 })
