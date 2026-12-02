@@ -3,6 +3,7 @@
 # Load libraries ----------------------------------------------------------
 require(pacman)
 pacman::p_load(tidyverse, readxl, sf, glue, stringi, tidyverse)
+library(sf)
 
 g <- gc(reset = T)
 rm(list = ls())
