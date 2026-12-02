@@ -21,7 +21,9 @@ shts <- c('Rango_Foliar', 'Rango_Suelo', 'Rango_pH')
 
 map_dfr(.x = shts, .f = function(s){
   readxl::read_excel(path, sheet = s, col_types = 'text') %>%
-    dplyr::select(ctgr = 1, hexa = 3, 4:last_col()) 
+    dplyr::select(ctgr = 1, hexa = 3, 4:last_col()) %>%
+    pivot_longer(-c(ctgr, hexa), names_to = 'vrbl', values_to = 'rnge') %>%
+    drop_na(ctgr, rnge) 
 })  
 
 
