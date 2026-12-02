@@ -28,7 +28,7 @@ map_dfr(.x = shts, .f = function(s){
 }) %>%
   mutate(ctgr = str_squish(ctgr),
          rnge = str_squish(rnge) %>% str_replace('^([<>])\\s*', '\\1 ') %>% str_replace_all('\\s*-\\s*', ' - '),
-         lwr = ifelse(str_detect(rnge, '^<'), -Inf, parse_number(rnge))) 
-
+         lwr = ifelse(str_detect(rnge, '^<'), -Inf, parse_number(rnge))) %>%
+  group_by(vrbl) 
 
 
