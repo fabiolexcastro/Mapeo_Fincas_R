@@ -54,7 +54,11 @@ map(.x = 1:nrow(frms), .f = function(i){
   
   ## Excel table (readxl skips the empty first row)
   tbl <- readxl::read_excel(path, sheet = frms$shet[i]) %>%
-    drop_na(UM) 
+    drop_na(UM) %>%
+    mutate(Hacienda = str_squish(Hacienda),
+           UM = str_squish(as.character(UM)),
+           Fecha_Fol = as.Date(Fecha_Fol),
+           Fecha_Sue = as.Date(Fecha_Sue))
   tbl
   
 })
