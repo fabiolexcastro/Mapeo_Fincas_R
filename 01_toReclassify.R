@@ -47,3 +47,11 @@ frms
 frms %>% filter(is.na(shpe))
 
 # Join and reclassify -----------------------------------------------------
+i = 1
+map(.x = 1:nrow(frms), .f = function(i){
+  
+  cat('Processing: ', frms$name[i], '\n')
+  
+
+  
+})
