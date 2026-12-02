@@ -98,4 +98,5 @@ map(.x = 1:nrow(frms), .f = function(i){
   return(shp)
   
   
-})
+}) %>%
+  set_names(frms$name)
