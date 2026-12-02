@@ -76,5 +76,9 @@ map(.x = 1:nrow(frms), .f = function(i){
   nsh <- setdiff(tbl$UM, shp$UM)
   if(length(nsh) > 0){cat('UM in the Excel without polygon: ', paste(nsh, collapse = ', '), '\n')}
   
+  ## Reclassify: findInterval gives the position of the class for each value
+  vrs <- intersect(names(tbl), unique(rnge$vrbl))
+  
+  
   
 })
