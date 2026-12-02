@@ -19,7 +19,7 @@ dir.create(dout, recursive = T, showWarnings = F)
 ## Sheets to use
 shts <- c('Rango_Foliar', 'Rango_Suelo', 'Rango_pH')
 
-map_dfr(.x = shts, .f = function(s){
+rnge <- map_dfr(.x = shts, .f = function(s){
   readxl::read_excel(path, sheet = s, col_types = 'text') %>%
     dplyr::select(ctgr = 1, hexa = 3, 4:last_col()) %>%
     pivot_longer(-c(ctgr, hexa), names_to = 'vrbl', values_to = 'rnge') %>%
@@ -29,6 +29,8 @@ map_dfr(.x = shts, .f = function(s){
   mutate(ctgr = str_squish(ctgr),
          rnge = str_squish(rnge) %>% str_replace('^([<>])\\s*', '\\1 ') %>% str_replace_all('\\s*-\\s*', ' - '),
          lwr = ifelse(str_detect(rnge, '^<'), -Inf, parse_number(rnge))) %>%
-  group_by(vrbl) 
-
+  group_by(vrbl) %>%
+  mutate(upr = lead(lwr)) %>%
+  ungroup()
+rnge %>% print(n = 20)
 
