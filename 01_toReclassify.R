@@ -34,3 +34,6 @@ rnge <- map_dfr(.x = shts, .f = function(s){
   ungroup()
 rnge %>% print(n = 20)
 
+# Fincas ------------------------------------------------------------------
+fles <- list.files(dshp, pattern = '_UM\\.shp$', recursive = T, full.names = T)
+fles
