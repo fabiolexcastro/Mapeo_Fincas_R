@@ -52,6 +52,9 @@ map(.x = 1:nrow(frms), .f = function(i){
   
   cat('Processing: ', frms$name[i], '\n')
   
-
+  ## Excel table (readxl skips the empty first row)
+  tbl <- readxl::read_excel(path, sheet = frms$shet[i]) %>%
+    drop_na(UM) 
+  tbl
   
 })
