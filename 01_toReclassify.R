@@ -85,5 +85,9 @@ map(.x = 1:nrow(frms), .f = function(i){
   }) %>%
     set_names(paste0(vrs, '_rcl')) %>%
     as_tibble()
+  cat('Variables reclasificadas: ', length(vrs), '\n')
+  
+  
+  
   
 })
