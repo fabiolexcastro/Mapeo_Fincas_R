@@ -37,4 +37,5 @@ rnge %>% print(n = 20)
 # Fincas ------------------------------------------------------------------
 fles <- list.files(dshp, pattern = '_UM\\.shp$', recursive = T, full.names = T)
 fles
-tibble(shet = grep('^BD_', readxl::excel_sheets(path), value = T))
+tibble(shet = grep('^BD_', readxl::excel_sheets(path), value = T)) %>%
+  mutate(name = stri_trans_nfc(str_remove(shet, '^BD_')))
