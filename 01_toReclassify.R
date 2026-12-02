@@ -38,4 +38,5 @@ rnge %>% print(n = 20)
 fles <- list.files(dshp, pattern = '_UM\\.shp$', recursive = T, full.names = T)
 fles
 tibble(shet = grep('^BD_', readxl::excel_sheets(path), value = T)) %>%
-  mutate(name = stri_trans_nfc(str_remove(shet, '^BD_')))
+  mutate(name = stri_trans_nfc(str_remove(shet, '^BD_')),
+         shpe = fles[match(name, stri_trans_nfc(str_remove(basename(fles), '_UM\\.shp$')))])
