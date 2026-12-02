@@ -65,7 +65,9 @@ map(.x = 1:nrow(frms), .f = function(i){
   ## Shapefile UM + join by UM
   shp <- sf::st_read(frms$shpe[i], quiet = T) %>%
     sf::st_zm() %>%
-    mutate(UM = str_squish(as.character(UM)))
+    mutate(UM = str_squish(as.character(UM))) %>%
+    dplyr::select(Lote, UM) %>%
+    left_join(tbl, by = 'UM')
   shp
   
   
