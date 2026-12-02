@@ -79,6 +79,11 @@ map(.x = 1:nrow(frms), .f = function(i){
   ## Reclassify: findInterval gives the position of the class for each value
   vrs <- intersect(names(tbl), unique(rnge$vrbl))
   vrs  
-  
+  rcl <- map(.x = vrs, .f = function(v){
+    tb <- rnge %>% filter(vrbl == v)
+    tb$ctgr[findInterval(shp[[v]], tb$lwr)]
+  }) %>%
+    set_names(paste0(vrs, '_rcl')) %>%
+    as_tibble()
   
 })
