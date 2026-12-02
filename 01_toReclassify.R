@@ -87,6 +87,8 @@ map(.x = 1:nrow(frms), .f = function(i){
     as_tibble()
   cat('Variables reclasificadas: ', length(vrs), '\n')
   
+  shp %>%
+    bind_cols(rcl) 
   
   
   
