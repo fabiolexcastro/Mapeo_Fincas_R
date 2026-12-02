@@ -87,8 +87,11 @@ map(.x = 1:nrow(frms), .f = function(i){
     as_tibble()
   cat('Variables reclasificadas: ', length(vrs), '\n')
   
-  shp %>%
-    bind_cols(rcl) 
+  shp <- shp %>%
+    bind_cols(rcl) %>%
+    sf::st_as_sf() %>%
+    dplyr::select(Hacienda, Lote, UM, Fecha_Fol, Fecha_Sue, all_of(as.vector(rbind(vrs, paste0(vrs, '_rcl')))))
+  
   
   
   
