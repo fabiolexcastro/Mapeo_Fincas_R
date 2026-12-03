@@ -100,5 +100,14 @@ ax <- bbx$xmax + wdt * 0.04
 ay <- bbx$ymax - hgt * 0.08
 az <- diff(ylm) * 0.04
 
-mpi <- max((bbx$xmax - bbx$xmin) * 1.08 / (mpx1 - mpx0), (bbx$ymax - bbx$ymin) * 1.08 / (mpy1 - mpy0))
 
+## Parametros
+pgwd <- 11
+pght <- 8.5
+mpx0 <- 3.7
+mpx1 <- 10.8
+mpy0 <- 0.3
+mpy1 <- 7.9
+
+mpi <- max((bbx$xmax - bbx$xmin) * 1.08 / (mpx1 - mpx0), (bbx$ymax - bbx$ymin) * 1.08 / (mpy1 - mpy0))
+xlm <- mean(c(bbx$xmin, bbx$xmax)) + c(-1, 1) * mpi * (mpx1 - mpx0) / 2
