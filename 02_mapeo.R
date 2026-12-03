@@ -195,7 +195,15 @@ ghs <- ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
   scale_y_continuous(limits = c(0, ymax * 1.03), breaks = unique(floor(pretty(c(0, ymax)))), expand = c(0, 0)) +
   labs(x = vars$ttle[j], y = 'Frecuencia', title = glue('Distribución de {vars$ttle[j]}'),
        caption = glue('\u2014 Media: {round(mdn, 5)}      \u2014 Distribución normal')) +
-  theme_minimal(base_size = 10 * fctr) 
+  theme_minimal(base_size = 10 * fctr) +
+  theme(plot.title = element_text(hjust = 0.5),
+        plot.caption = element_text(hjust = 0.5, colour = 'grey30'),
+        panel.grid.major.x = element_blank(),
+        panel.grid.minor = element_blank(),
+        panel.grid.major.y = element_line(colour = 'grey85', linewidth = 0.3 * fctr),
+        axis.line.x = element_line(colour = 'grey40', linewidth = 0.3 * fctr),
+        plot.background = element_rect(fill = 'white', colour = NA),
+        plot.margin = margin(10, 20, 10, 10) * fctr)
 ghs
 
 ## Layout
