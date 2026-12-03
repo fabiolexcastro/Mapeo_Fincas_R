@@ -157,3 +157,7 @@ gcnt <- ggplot(data = smmr, aes(x = prcn, y = vrbl, fill = ctgr)) +
         legend.position = 'bottom') +
   guides(fill = guide_legend(nrow = 2))
 gcnt
+
+ggsave(plot = gcnt, filename = './data/output/graph_categories.png', units = 'in', width = 11, height = 7, dpi = 300)
+
+
