@@ -102,3 +102,9 @@ ay <- bbx$ymax - hgt * 0.08
 ## Solo una variable
 vrb <- vars$vrbl[j]
 vrb
+
+## Título
+fch <- max(shp[[vars$tipo[j]]], na.rm = T)
+fch
+ttl <- glue('{vars$ttle[j]} - {mnth[lubridate::month(fch)]} {lubridate::year(fch)}')
+ttl
