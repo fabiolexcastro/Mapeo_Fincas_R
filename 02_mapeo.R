@@ -81,3 +81,6 @@ i = 1
 
 cat('Farm: ', frms$name[i], '\n')
 
+## UM with the data and lotes for the labels
+shp <- sf::st_read(frms$frcl[i], quiet = T)
+plot(st_geometry(shp))
