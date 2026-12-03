@@ -172,8 +172,8 @@ nrm <- tibble(vlue = seq(min(vls, na.rm = T) - bwd, max(vls, na.rm = T) + bwd, l
 ## Histograma 
 ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
   geom_histogram(binwidth = bwd, fill = '#9FB4C7', col = 'white', na.rm = T) +
-  geom_line(data = nrm, aes(x = vlue, y = frcy), col = '#2B5C8A', linewidth = 0.7, na.rm = T)
-
+  geom_line(data = nrm, aes(x = vlue, y = frcy), col = '#2B5C8A', linewidth = 0.7, na.rm = T) +
+  geom_vline(xintercept = mdn, col = '#C0392B', linetype = 'dashed', linewidth = 0.7)
 
 
 # file.remove('G:/My Drive/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/index.lock')
