@@ -170,7 +170,7 @@ nrm <- tibble(vlue = seq(min(vls, na.rm = T) - bwd, max(vls, na.rm = T) + bwd, l
   mutate(frcy = dnorm(vlue, mean = mdn, sd = dsv) * sum(!is.na(vls)) * bwd)
 
 ## Histograma 
-ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
+ghs <- ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
   geom_histogram(binwidth = bwd, fill = '#9FB4C7', col = 'white', na.rm = T) +
   geom_line(data = nrm, aes(x = vlue, y = frcy), col = '#2B5C8A', linewidth = 0.7, na.rm = T) +
   geom_vline(xintercept = mdn, col = '#4F698C', linetype = 'dashed', linewidth = 0.7) +
@@ -179,6 +179,10 @@ ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
   theme_minimal(base_size = 10) +
   theme(plot.title = element_text(face = 'bold', hjust = 0.5),
         panel.grid.minor = element_blank())
+
+
+## Layout
+lgd <- gtable::gtable_filter(ggplotGrob(gmp), 'guide-box')
 
 # file.remove('G:/Mi unidad/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/index.lock')
 
