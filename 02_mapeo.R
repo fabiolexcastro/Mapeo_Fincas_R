@@ -112,3 +112,7 @@ dfl <- glue('{dout}/{frms$name[i]}_{str_remove(vars$tipo[j], "Fecha_")}_{str_sub
 dfl
 fle <- glue('{dfl}/{frms$name[i]}_{vars$code[j]}_{str_sub(mnth[lubridate::month(fch)], 1, 3)}{lubridate::year(fch)}.pdf')
 fle
+cat('   ', ttl, '\n')
+
+## Only the categories present in the farm, from Muy Bajo to Muy Alto
+tbl <- rnge %>% filter(vrbl == vrb, ctgr %in% shp[[paste0(vrb, '_rcl')]])
