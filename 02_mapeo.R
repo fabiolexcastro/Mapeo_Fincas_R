@@ -78,6 +78,7 @@ frms
 
 ## Prueba con un solo mapita -----------------------------------------------
 i = 1
+j = 1
 
 cat('Farm: ', frms$name[i], '\n')
 
