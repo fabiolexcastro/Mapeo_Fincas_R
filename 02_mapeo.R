@@ -14,3 +14,9 @@ dshp <- './data/input/shp'
 drcl <- './data/output/shp'
 dout <- './data/output/maps'
 dir.create(dout, recursive = T, showWarnings = F)
+
+
+# Rangos ------------------------------------------------------------------
+shts <- c('Rango_Foliar', 'Rango_Suelo', 'Rango_pH')
+shts
+
