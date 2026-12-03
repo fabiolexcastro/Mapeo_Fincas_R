@@ -10,3 +10,7 @@ options(scipen = 999, warn = -1)
 # Rutas -------------------------------------------------------------------
 path <- './data/input/tbl/Bdatos_MasFoods_Automatizacion_Rst.xlsx'
 dshp <- './data/input/shp'
+
+drcl <- './data/output/shp'
+dout <- './data/output/maps'
+dir.create(dout, recursive = T, showWarnings = F)
