@@ -69,3 +69,9 @@ mnth <- c('Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agost
 # Fincas ------------------------------------------------------------------
 lots <- list.files(dshp, pattern = '_[Ll]otes\\.shp$', recursive = T, full.names = T)
 lots
+
+frms <- tibble(frcl = list.files(drcl, pattern = '_rcl\\.shp$', full.names = T)) %>%
+  mutate(name = str_remove(basename(frcl), '_rcl\\.shp$'),
+         lots = lots[match(name, stri_trans_general(stri_trans_nfc(str_remove(basename(lots), '_[Ll]otes\\.shp$')), 'Latin-ASCII'))])
+frms
+
