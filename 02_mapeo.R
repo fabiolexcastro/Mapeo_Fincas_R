@@ -89,11 +89,11 @@ plot(st_geometry(lte))
 lbl <- sf::st_point_on_surface(lte)
 lbl
 hcd <- shp$Hacienda %>% unique() %>% sort() %>% paste(collapse = ', ')
-hcd
+hcd <- ifelse(frms$name[i] == 'LN_RR12_T_Z', 'Álamos', hcd)
 
 ## Norte, localización
 bbx <- st_bbox(lte)
 wdt <- bbx$xmax - bbx$xmin
-
+hgt <- bbx$ymax - bbx$ymin
 
 
