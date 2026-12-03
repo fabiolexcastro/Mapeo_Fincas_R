@@ -75,3 +75,9 @@ frms <- tibble(frcl = list.files(drcl, pattern = '_rcl\\.shp$', full.names = T))
          lots = lots[match(name, stri_trans_general(stri_trans_nfc(str_remove(basename(lots), '_[Ll]otes\\.shp$')), 'Latin-ASCII'))])
 frms
 
+
+# Prueba con un solo mapita -----------------------------------------------
+i = 1
+
+cat('Farm: ', frms$name[i], '\n')
+
