@@ -93,7 +93,7 @@ hcd
 
 ## Norte, localización
 bbx <- st_bbox(lte)
-
+wdt <- bbx$xmax - bbx$xmin
 
 
 
