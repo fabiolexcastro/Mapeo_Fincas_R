@@ -174,7 +174,8 @@ ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
   geom_histogram(binwidth = bwd, fill = '#9FB4C7', col = 'white', na.rm = T) +
   geom_line(data = nrm, aes(x = vlue, y = frcy), col = '#2B5C8A', linewidth = 0.7, na.rm = T) +
   geom_vline(xintercept = mdn, col = '#4F698C', linetype = 'dashed', linewidth = 0.7) +
-  annotate('label', x = mdn, y = Inf, vjust = 1.2, label = glue('Media: {round(mdn, 2)}'), size = 3, label.size = 0)
+  annotate('label', x = mdn, y = Inf, vjust = 1.2, label = glue('Media: {round(mdn, 2)}'), size = 3, label.size = 0) +
+  labs(x = vars$ttle[j], y = 'Frecuencia', title = glue('Distribución de {vars$ttle[j]}'))
 
 
-# file.remove('G:/My Drive/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/index.lock')
+# file.remove('G:/Mi unidad/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/index.lock')
