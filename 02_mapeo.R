@@ -148,7 +148,8 @@ ggplot() +
   annotate('polygon', x = c(ax - az / 2, ax, ax + az / 2, ax), y = c(ay - az, ay - az * 0.6, ay - az, ay), fill = 'black') +
   annotate('text', x = ax, y = ay + az * 0.45, label = 'N', size = 5, fontface = 'bold') +
   scale_fill_manual(values = set_names(tbl$hexa, tbl$ctgr), labels = set_names(tbl$lbel, tbl$ctgr), drop = T, name = glue('{ttl}\nCategorías')) +
-  coord_sf(xlim = xlm, ylim = ylm, expand = F, datum = NA)
+  coord_sf(xlim = xlm, ylim = ylm, expand = F, datum = NA) +
+  labs(x = NULL, y = NULL)
 
 
 # file.remove('G:/My Drive/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/index.lock')
