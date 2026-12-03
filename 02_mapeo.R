@@ -170,6 +170,10 @@ nrm <- tibble(vlue = seq(min(vls, na.rm = T) - bwd, max(vls, na.rm = T) + bwd, l
   mutate(frcy = dnorm(vlue, mean = mdn, sd = dsv) * sum(!is.na(vls)) * bwd)
 
 ## Histograma 
+nbin <- 12
+vls <- shp[[vrb]]
+
+
 ghs <- ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
   geom_histogram(binwidth = bwd, fill = '#9FB4C7', col = 'white', na.rm = T) +
   geom_line(data = nrm, aes(x = vlue, y = frcy), col = '#2B5C8A', linewidth = 0.7, na.rm = T) +
