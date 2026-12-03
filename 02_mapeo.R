@@ -158,9 +158,13 @@ gmap <- ggplot() +
         plot.margin = margin(0, 0, 0, 0))
  gmap
  
- ## Histograms
- vls <- shp[[vrb]]
- bwd <- diff(range(vls, na.rm = T)) / 10
- vls
+## Histograms
+vls <- shp[[vrb]]
+bwd <- diff(range(vls, na.rm = T)) / 10
+vls
 
+bwd <- ifelse(bwd == 0, 1, bwd)
+mdn <- mean(vls, na.rm = T)
+mdn
+  
 # file.remove('G:/My Drive/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/index.lock')
