@@ -179,6 +179,7 @@ brks
 ymax <- max(hist(vls, breaks = brks, plot = F)$counts)
 mdn <- mean(vls, na.rm = T)
 dsv <- sd(vls, na.rm = T)
+dgts <- ifelse(diff(brks)[1] < 1, 2, ifelse(diff(brks)[1] < 10, 1, 0))
 
 
 ghs <- ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
