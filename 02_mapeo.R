@@ -107,4 +107,7 @@ vrb
 fch <- max(shp[[vars$tipo[j]]], na.rm = T)
 fch
 ttl <- glue('{vars$ttle[j]} - {mnth[lubridate::month(fch)]} {lubridate::year(fch)}')
-ttl
+
+dfl <- glue('{dout}/{frms$name[i]}_{str_remove(vars$tipo[j], "Fecha_")}_{str_sub(mnth[lubridate::month(fch)], 1, 3)}{lubridate::year(fch)}')
+dfl
+
