@@ -176,6 +176,10 @@ rng <- range(vls, na.rm = T)
 rng <- rng + c(-0.5, 0.5) * (diff(rng) == 0)
 brks <- seq(rng[1], rng[2], length.out = nbin + 1)
 brks
+ymax <- max(hist(vls, breaks = brks, plot = F)$counts)
+mdn <- mean(vls, na.rm = T)
+dsv <- sd(vls, na.rm = T)
+
 
 ghs <- ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
   geom_histogram(binwidth = bwd, fill = '#9FB4C7', col = 'white', na.rm = T) +
