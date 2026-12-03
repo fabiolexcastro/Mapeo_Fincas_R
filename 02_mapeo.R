@@ -172,7 +172,9 @@ nrm <- tibble(vlue = seq(min(vls, na.rm = T) - bwd, max(vls, na.rm = T) + bwd, l
 ## Histograma 
 nbin <- 12
 vls <- shp[[vrb]]
-
+rng <- range(vls, na.rm = T)
+rng <- rng + c(-0.5, 0.5) * (diff(rng) == 0)
+rng
 
 ghs <- ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
   geom_histogram(binwidth = bwd, fill = '#9FB4C7', col = 'white', na.rm = T) +
