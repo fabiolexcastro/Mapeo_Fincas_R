@@ -76,7 +76,7 @@ frms <- tibble(frcl = list.files(drcl, pattern = '_rcl\\.shp$', full.names = T))
 frms
 
 
-# Prueba con un solo mapita -----------------------------------------------
+## Prueba con un solo mapita -----------------------------------------------
 i = 1
 
 cat('Farm: ', frms$name[i], '\n')
