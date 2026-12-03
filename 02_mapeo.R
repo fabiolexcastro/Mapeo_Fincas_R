@@ -91,3 +91,9 @@ lbl
 hcd <- shp$Hacienda %>% unique() %>% sort() %>% paste(collapse = ', ')
 hcd
 
+## Norte, localización
+bbx <- st_bbox(lte)
+
+
+
+
