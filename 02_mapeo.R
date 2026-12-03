@@ -116,3 +116,6 @@ cat('   ', ttl, '\n')
 
 ## Only the categories present in the farm, from Muy Bajo to Muy Alto
 tbl <- rnge %>% filter(vrbl == vrb, ctgr %in% shp[[paste0(vrb, '_rcl')]])
+shp$ctgr <- factor(shp[[paste0(vrb, '_rcl')]], levels = tbl$ctgr)
+shp$ctgr
+
