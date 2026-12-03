@@ -25,4 +25,8 @@ map_dfr(.x = shts, .f = function(s){
     pivot_longer(-c(ctgr, hexa), names_to = 'vrbl', values_to = 'rnge') %>%
     drop_na(ctgr, rnge) %>%
     mutate(vrbl = if(s == 'Rango_pH') paste0(vrbl, '_sue') else vrbl)
-})
+}) %>%
+  mutate(ctgr = str_squish(ctgr),
+         rnge = str_squish(rnge) %>% str_replace('^([<>])\\s*', '\\1 ') %>% str_replace_all('\\s*-\\s*', ' - '),
+         hexa = paste0('#', str_remove(str_squish(hexa), '^#')),
+         lbel = glue('{rnge} ({ctgr})'))
