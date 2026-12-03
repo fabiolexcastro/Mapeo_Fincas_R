@@ -66,3 +66,6 @@ var
 mnth <- c('Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre')
 
 
+# Fincas ------------------------------------------------------------------
+lots <- list.files(dshp, pattern = '_[Ll]otes\\.shp$', recursive = T, full.names = T)
+lots
