@@ -191,10 +191,11 @@ ghs <- ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
   geom_histogram(breaks = brks, fill = '#BDDCEB', col = '#9CC4DA', linewidth = 0.3 * fctr, na.rm = T) +
   geom_line(data = nrm, aes(x = vlue, y = frcy), col = 'grey40', linewidth = 0.4 * fctr, na.rm = T) +
   geom_vline(xintercept = mdn, col = '#4A78B5', linewidth = 0.4 * fctr) +
-  annotate('polygon', x = c(ax - az / 2, ax, ax + az / 2, ax), y = c(ay - az, ay - az * 0.6, ay - az, ay), fill = 'black') +
-  annotate('text', x = ax, y = ay + az * 0.45, label = 'N', size = 5, fontface = 'bold') +
-  scale_fill_manual(values = set_names(tbl$hexa, tbl$ctgr), labels = set_names(tbl$lbel, tbl$ctgr), drop = T, name = glue('{ttl}\nCategorías')) +
-  coord_sf(xlim = xlm, ylim = ylm, expand = F, datum = NA)
+  scale_x_continuous(limits = rng, breaks = brks, labels = format(round(brks, dgts), nsmall = dgts), expand = c(0, 0)) +
+  scale_y_continuous(limits = c(0, ymax * 1.03), breaks = unique(floor(pretty(c(0, ymax)))), expand = c(0, 0)) +
+  labs(x = vars$ttle[j], y = 'Frecuencia', title = glue('Distribución de {vars$ttle[j]}'),
+       caption = glue('\u2014 Media: {round(mdn, 5)}      \u2014 Distribución normal')) +
+  theme_minimal(base_size = 10 * fctr) 
 ghs
 
 ## Layout
