@@ -30,3 +30,33 @@ rnge <- map_dfr(.x = shts, .f = function(s){
          rnge = str_squish(rnge) %>% str_replace('^([<>])\\s*', '\\1 ') %>% str_replace_all('\\s*-\\s*', ' - '),
          hexa = paste0('#', str_remove(str_squish(hexa), '^#')),
          lbel = glue('{rnge} ({ctgr})'))
+
+# Variables ---------------------------------------------------------------
+vars <- tribble(
+  ~vrbl,    ~ttle,                    ~code,   ~tipo,
+  'N',      'N (%) foliar',           'Nfol',  'Fecha_Fol',
+  'P',      'P (%) foliar',           'Pfol',  'Fecha_Fol',
+  'K',      'K (%) foliar',           'Kfol',  'Fecha_Fol',
+  'Ca',     'Ca (%) foliar',          'Cafol', 'Fecha_Fol',
+  'Mg',     'Mg (%) foliar',          'Mgfol', 'Fecha_Fol',
+  'S',      'S (%) foliar',           'Sfol',  'Fecha_Fol',
+  'Zn',     'Zn (ppm) foliar',        'Znfol', 'Fecha_Fol',
+  'Cu',     'Cu (ppm) foliar',        'Cufol', 'Fecha_Fol',
+  'Fe',     'Fe (ppm) foliar',        'Fefol', 'Fecha_Fol',
+  'Mn',     'Mn (ppm) foliar',        'Mnfol', 'Fecha_Fol',
+  'B',      'B (ppm) foliar',         'Bfol',  'Fecha_Fol',
+  'pH_sue', 'pH suelo',               'pHsue', 'Fecha_Sue',
+  'K_sue',  'K (meq/100g ss) suelo',  'Ksue',  'Fecha_Sue',
+  'Ca_sue', 'Ca (meq/100g ss) suelo', 'Casue', 'Fecha_Sue',
+  'Mg_sue', 'Mg (meq/100g ss) suelo', 'Mgsue', 'Fecha_Sue',
+  'P_sue',  'P (ppm) suelo',          'Psue',  'Fecha_Sue',
+  'S_sue',  'S (ppm) suelo',          'Ssue',  'Fecha_Sue',
+  'Zn_sue', 'Zn (ppm) suelo',         'Znsue', 'Fecha_Sue',
+  'Cu_sue', 'Cu (ppm) suelo',         'Cusue', 'Fecha_Sue',
+  'Fe_sue', 'Fe (ppm) suelo',         'Fesue', 'Fecha_Sue',
+  'Mn_sue', 'Mn (ppm) suelo',         'Mnsue', 'Fecha_Sue',
+  'B_sue',  'B (ppm) suelo',          'Bsue',  'Fecha_Sue',
+  'MO_sue', 'Materia Orgánica (%)',   'MO',    'Fecha_Sue'
+)
+
+
