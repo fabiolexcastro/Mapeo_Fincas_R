@@ -116,7 +116,10 @@ ylm <- mean(c(bbx$ymin, bbx$ymax)) + c(-1, 1) * mpi * (mpy1 - mpy0) / 2
 ## Coordinates
 ullr <- c(xlm[1] - mpx0 * mpi, ylm[2] + (pght - mpy1) * mpi, xlm[1] + (pgwd - mpx0) * mpi, ylm[2] - mpy1 * mpi)
 
-
+## North arrow: arriba a la derecha
+az <- diff(ylm) * 0.04
+ax <- xlm[2] - az * 1.2
+ay <- ylm[2] - az * 1.6
 
 
 file.remove('G:/My Drive/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/HEAD.lock')
