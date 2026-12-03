@@ -100,6 +100,8 @@ ax <- bbx$xmax + wdt * 0.04
 ay <- bbx$ymax - hgt * 0.08
 az <- diff(ylm) * 0.04
 
+mpi <- max((bbx$xmax - bbx$xmin) * 1.08 / (mpx1 - mpx0), (bbx$ymax - bbx$ymin) * 1.08 / (mpy1 - mpy0))
+
 ## Solo una variable
 vrb <- vars$vrbl[j]
 vrb
@@ -124,4 +126,4 @@ ggplot() +
   geom_sf(data = shp, aes(fill = ctgr), col = 'black', linewidth = 0.3) +
   geom_sf(data = lte, fill = NA, col = 'grey30', linewidth = 0.2) +
   geom_sf_text(data = lbl, aes(label = Lote), size = ifelse(nrow(lbl) > 60, 1.5, 2.4), fontface = 'bold') +
-  annotate('text', x = ax, y = ay + az * 0.45, label = 'N', size = 5, fontface = 'bold') 
+  annotate('polygon', x = c(ax - az / 2, ax, ax + az / 2, ax), y = c(ay - az, ay - az * 0.6, ay - az, ay), fill = 'black') 
