@@ -99,3 +99,6 @@ hgt <- bbx$ymax - bbx$ymin
 ax <- bbx$xmax + wdt * 0.04
 ay <- bbx$ymax - hgt * 0.08
 
+## Solo una variable
+vrb <- vars$vrbl[j]
+vrb
