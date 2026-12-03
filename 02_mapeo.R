@@ -137,6 +137,7 @@ cat('   ', ttl, '\n')
 ## Categorías
 tbl <- rnge %>% filter(vrbl == vrb, ctgr %in% shp[[paste0(vrb, '_rcl')]])
 tbl
-
+shp$ctgr <- factor(shp[[paste0(vrb, '_rcl')]], levels = tbl$ctgr)
+shp$ctgr
 
 
