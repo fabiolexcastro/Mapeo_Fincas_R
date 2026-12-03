@@ -95,5 +95,6 @@ hcd <- ifelse(frms$name[i] == 'LN_RR12_T_Z', 'Álamos', hcd)
 bbx <- st_bbox(lte)
 wdt <- bbx$xmax - bbx$xmin
 hgt <- bbx$ymax - bbx$ymin
-
+ax <- bbx$xmax + wdt * 0.04
+ay <- bbx$ymax - hgt * 0.08
 
