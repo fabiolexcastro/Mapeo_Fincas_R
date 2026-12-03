@@ -65,7 +65,6 @@ var
 # Meses -------------------------------------------------------------------
 mnth <- c('Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre')
 
-
 # Fincas ------------------------------------------------------------------
 lots <- list.files(dshp, pattern = '_[Ll]otes\\.shp$', recursive = T, full.names = T)
 lots
@@ -74,7 +73,6 @@ frms <- tibble(frcl = list.files(drcl, pattern = '_rcl\\.shp$', full.names = T))
   mutate(name = str_remove(basename(frcl), '_rcl\\.shp$'),
          lots = lots[match(name, stri_trans_general(stri_trans_nfc(str_remove(basename(lots), '_[Ll]otes\\.shp$')), 'Latin-ASCII'))])
 frms
-
 
 ## Prueba con un solo mapita -----------------------------------------------
 i = 1
@@ -99,7 +97,6 @@ hgt <- bbx$ymax - bbx$ymin
 ax <- bbx$xmax + wdt * 0.04
 ay <- bbx$ymax - hgt * 0.08
 az <- diff(ylm) * 0.04
-
 
 ## Parametros
 pgwd <- 11
@@ -156,7 +153,7 @@ gmap <- ggplot() +
         legend.key.width = unit(1.1, 'cm'),
         legend.key.height = unit(0.55, 'cm'),
         plot.margin = margin(0, 0, 0, 0))
- gmap
+gmap
  
 ## Histograms
 vls <- shp[[vrb]]
@@ -166,5 +163,8 @@ vls
 bwd <- ifelse(bwd == 0, 1, bwd)
 mdn <- mean(vls, na.rm = T)
 mdn
-  
+
+## Desviación estándar
+dsv <- sd(vls, na.rm = T)
+
 # file.remove('G:/My Drive/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/index.lock')
