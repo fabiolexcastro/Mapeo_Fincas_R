@@ -175,7 +175,10 @@ ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
   geom_line(data = nrm, aes(x = vlue, y = frcy), col = '#2B5C8A', linewidth = 0.7, na.rm = T) +
   geom_vline(xintercept = mdn, col = '#4F698C', linetype = 'dashed', linewidth = 0.7) +
   annotate('label', x = mdn, y = Inf, vjust = 1.2, label = glue('Media: {round(mdn, 2)}'), size = 3, label.size = 0) +
-  labs(x = vars$ttle[j], y = 'Frecuencia', title = glue('Distribución de {vars$ttle[j]}'))
-
+  labs(x = vars$ttle[j], y = 'Frecuencia', title = glue('Distribución de {vars$ttle[j]}')) +
+  theme_minimal(base_size = 10) +
+  theme(plot.title = element_text(face = 'bold', hjust = 0.5),
+        panel.grid.minor = element_blank())
 
 # file.remove('G:/Mi unidad/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/index.lock')
+
