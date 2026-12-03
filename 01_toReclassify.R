@@ -118,3 +118,42 @@ ctgr <- map_dfr(.x = rcls, .f = sf::st_drop_geometry, .id = 'name') %>%
   pivot_longer(everything(), names_to = 'vrbl', values_to = 'ctgr') %>%
   count(vrbl, ctgr) %>%
   print(n = Inf)
+
+
+###################
+
+## Table: number of UM per variable and category (all the farms)
+smmr <- map_dfr(.x = rcls, .f = sf::st_drop_geometry, .id = 'name') %>%
+  dplyr::select(ends_with('_rcl')) %>%
+  pivot_longer(everything(), names_to = 'vrbl', values_to = 'ctgr') %>%
+  count(vrbl, ctgr) %>%
+  mutate(vrbl = str_remove(vrbl, '_rcl')) %>%
+  group_by(vrbl) %>%
+  mutate(prcn = n / sum(n) * 100) %>%
+  ungroup() %>%
+  mutate(tipo = ifelse(str_detect(vrbl, '_sue$'), 'Suelo', 'Foliar'),
+         vrbl = factor(vrbl, levels = rev(unique(rnge$vrbl))))
+
+## Colors of the Excel (same category = same color in foliar and soil)
+clrs <- rnge %>%
+  distinct(ctgr, hexa) %>%
+  mutate(hexa = paste0('#', str_remove(str_squish(hexa), '^#')))
+smmr <- smmr %>% mutate(ctgr = factor(ctgr, levels = clrs$ctgr))
+
+## Stacked bars (100 %): from Muy Bajo (left) to Muy Alto (right)
+gcnt <- ggplot(data = smmr, aes(x = prcn, y = vrbl, fill = ctgr)) +
+  geom_col(position = position_stack(reverse = T), col = 'white', linewidth = 0.3) +
+  geom_text(aes(label = ifelse(prcn >= 5, n, '')), position = position_stack(vjust = 0.5, reverse = T), size = 3) +
+  scale_fill_manual(values = set_names(clrs$hexa, clrs$ctgr), drop = T) +
+  scale_x_continuous(labels = function(x) paste0(x, ' %'), expand = c(0, 0)) +
+  facet_wrap(~tipo, scales = 'free_y') +
+  labs(x = 'Porcentaje de UM', y = NULL, fill = 'Categoría',
+       title = 'Categorías por variable - todas las fincas',
+       subtitle = 'Los números son la cantidad de UM') +
+  theme_minimal(base_size = 11) +
+  theme(plot.title = element_text(face = 'bold'),
+        panel.grid = element_blank(),
+        strip.text = element_text(face = 'bold', size = 12),
+        legend.position = 'bottom') +
+  guides(fill = guide_legend(nrow = 2))
+gcnt
