@@ -192,8 +192,9 @@ ghs <- ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
   geom_line(data = nrm, aes(x = vlue, y = frcy), col = 'grey40', linewidth = 0.4 * fctr, na.rm = T) +
   geom_vline(xintercept = mdn, col = '#4A78B5', linewidth = 0.4 * fctr) +
   annotate('polygon', x = c(ax - az / 2, ax, ax + az / 2, ax), y = c(ay - az, ay - az * 0.6, ay - az, ay), fill = 'black') +
-  annotate('text', x = ax, y = ay + az * 0.45, label = 'N', size = 5, fontface = 'bold') 
-
+  annotate('text', x = ax, y = ay + az * 0.45, label = 'N', size = 5, fontface = 'bold') +
+  scale_fill_manual(values = set_names(tbl$hexa, tbl$ctgr), labels = set_names(tbl$lbel, tbl$ctgr), drop = T, name = glue('{ttl}\nCategorías')) +
+  coord_sf(xlim = xlm, ylim = ylm, expand = F, datum = NA)
 ghs
 
 ## Layout
