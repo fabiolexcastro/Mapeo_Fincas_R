@@ -189,15 +189,18 @@ fctr <- 4
 
 ghs <- ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
   geom_histogram(breaks = brks, fill = '#BDDCEB', col = '#9CC4DA', linewidth = 0.3 * fctr, na.rm = T) +
-  geom_line(data = nrm, aes(x = vlue, y = frcy), col = 'grey40', linewidth = 0.4 * fctr, na.rm = T) +
-  geom_vline(xintercept = mdn, col = '#4A78B5', linewidth = 0.4 * fctr) +
-  scale_x_continuous(limits = rng, breaks = brks, labels = format(round(brks, dgts), nsmall = dgts), expand = c(0, 0)) +
-  scale_y_continuous(limits = c(0, ymax * 1.03), breaks = unique(floor(pretty(c(0, ymax)))), expand = c(0, 0)) +
-  labs(x = vars$ttle[j], y = 'Frecuencia', title = glue('Distribución de {vars$ttle[j]}'),
-       caption = glue('\u2014 Media: {round(mdn, 5)}      \u2014 Distribución normal')) +
+  geom_line(data = nrm, aes(x = vlue, y = frcy, colour = 'Distribución normal'), linewidth = 0.4 * fctr, key_glyph = 'path', na.rm = T) +
+  geom_vline(data = tibble(vlue = mdn), aes(xintercept = vlue, colour = glue('Media: {round(mdn, 5)}')), linewidth = 0.4 * fctr, key_glyph = 'path') +
+  scale_colour_manual(values = set_names(c('#4A78B5', 'grey40'), c(glue('Media: {round(mdn, 5)}'), 'Distribución normal')), breaks = c(glue('Media: {round(mdn, 5)}'), 'Distribución normal'), name = NULL) +
+  scale_x_continuous(breaks = brks, labels = format(round(brks, dgts), nsmall = dgts)) +
+  scale_y_continuous(breaks = unique(floor(pretty(c(0, ymax))))) +
+  coord_cartesian(xlim = rng, ylim = c(0, ymax * 1.03), expand = F) +
+  labs(x = vars$ttle[j], y = 'Frecuencia', title = glue('Distribución de {vars$ttle[j]}')) +
   theme_minimal(base_size = 10 * fctr) +
   theme(plot.title = element_text(hjust = 0.5),
-        plot.caption = element_text(hjust = 0.5, colour = 'grey30'),
+        legend.position = 'bottom',
+        legend.key.width = unit(12 * fctr, 'pt'),
+        legend.text = element_text(colour = 'grey30'),
         panel.grid.major.x = element_blank(),
         panel.grid.minor = element_blank(),
         panel.grid.major.y = element_line(colour = 'grey85', linewidth = 0.3 * fctr),
