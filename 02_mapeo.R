@@ -98,6 +98,7 @@ wdt <- bbx$xmax - bbx$xmin
 hgt <- bbx$ymax - bbx$ymin
 ax <- bbx$xmax + wdt * 0.04
 ay <- bbx$ymax - hgt * 0.08
+az <- diff(ylm) * 0.04
 
 ## Solo una variable
 vrb <- vars$vrbl[j]
@@ -122,4 +123,5 @@ shp$ctgr
 ggplot() +
   geom_sf(data = shp, aes(fill = ctgr), col = 'black', linewidth = 0.3) +
   geom_sf(data = lte, fill = NA, col = 'grey30', linewidth = 0.2) +
-  geom_sf_text(data = lbl, aes(label = Lote), size = ifelse(nrow(lbl) > 60, 1.5, 2.4), fontface = 'bold')
+  geom_sf_text(data = lbl, aes(label = Lote), size = ifelse(nrow(lbl) > 60, 1.5, 2.4), fontface = 'bold') +
+  annotate('text', x = ax, y = ay + az * 0.45, label = 'N', size = 5, fontface = 'bold') 
