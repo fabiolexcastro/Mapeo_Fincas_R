@@ -111,3 +111,12 @@ mpy1 <- 7.9
 
 mpi <- max((bbx$xmax - bbx$xmin) * 1.08 / (mpx1 - mpx0), (bbx$ymax - bbx$ymin) * 1.08 / (mpy1 - mpy0))
 xlm <- mean(c(bbx$xmin, bbx$xmax)) + c(-1, 1) * mpi * (mpx1 - mpx0) / 2
+ylm <- mean(c(bbx$ymin, bbx$ymax)) + c(-1, 1) * mpi * (mpy1 - mpy0) / 2
+
+## Coordinates
+ullr <- c(xlm[1] - mpx0 * mpi, ylm[2] + (pght - mpy1) * mpi, xlm[1] + (pgwd - mpx0) * mpi, ylm[2] - mpy1 * mpi)
+
+
+
+
+file.remove('G:/My Drive/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/HEAD.lock')
