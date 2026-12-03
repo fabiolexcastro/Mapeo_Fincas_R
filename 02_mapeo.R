@@ -140,4 +140,12 @@ tbl
 shp$ctgr <- factor(shp[[paste0(vrb, '_rcl')]], levels = tbl$ctgr)
 shp$ctgr
 
+## Map
+ggplot() +
+  geom_sf(data = shp, aes(fill = ctgr), col = 'black', linewidth = 0.3) +
+  geom_sf(data = lte, fill = NA, col = 'grey30', linewidth = 0.2) +
+  geom_sf_text(data = lbl, aes(label = Lote), size = ifelse(nrow(lbl) > 60, 1.5, 2.4), fontface = 'bold')
 
+
+
+# file.remove('G:/My Drive/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/index.lock')
