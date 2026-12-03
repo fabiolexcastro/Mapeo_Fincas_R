@@ -122,4 +122,3 @@ ax <- xlm[2] - az * 1.2
 ay <- ylm[2] - az * 1.6
 
 
-file.remove('G:/My Drive/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/HEAD.lock')
