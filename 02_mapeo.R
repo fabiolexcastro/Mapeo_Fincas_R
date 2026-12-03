@@ -169,4 +169,11 @@ dsv <- sd(vls, na.rm = T)
 nrm <- tibble(vlue = seq(min(vls, na.rm = T) - bwd, max(vls, na.rm = T) + bwd, length.out = 200)) %>%
   mutate(frcy = dnorm(vlue, mean = mdn, sd = dsv) * sum(!is.na(vls)) * bwd)
 
+## Histograma 
+ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
+  geom_histogram(binwidth = bwd, fill = '#9FB4C7', col = 'white', na.rm = T)
+
+
+
+
 # file.remove('G:/My Drive/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/index.lock')
