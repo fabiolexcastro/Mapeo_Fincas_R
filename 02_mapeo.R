@@ -157,5 +157,10 @@ gmap <- ggplot() +
         legend.key.height = unit(0.55, 'cm'),
         plot.margin = margin(0, 0, 0, 0))
  gmap
+ 
+ ## Histograms
+ vls <- shp[[vrb]]
+ bwd <- diff(range(vls, na.rm = T)) / 10
+ vls
 
 # file.remove('G:/My Drive/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/index.lock')
