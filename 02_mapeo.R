@@ -149,7 +149,13 @@ ggplot() +
   annotate('text', x = ax, y = ay + az * 0.45, label = 'N', size = 5, fontface = 'bold') +
   scale_fill_manual(values = set_names(tbl$hexa, tbl$ctgr), labels = set_names(tbl$lbel, tbl$ctgr), drop = T, name = glue('{ttl}\nCategorías')) +
   coord_sf(xlim = xlm, ylim = ylm, expand = F, datum = NA) +
-  labs(x = NULL, y = NULL)
-
+  labs(x = NULL, y = NULL) +
+  theme_void() +
+  theme(legend.title = element_text(face = 'bold', size = 12),
+        legend.text = element_text(size = 11),
+        legend.key.width = unit(1.1, 'cm'),
+        legend.key.height = unit(0.55, 'cm'),
+        plot.margin = margin(0, 0, 0, 0))
+ 
 
 # file.remove('G:/My Drive/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/index.lock')
