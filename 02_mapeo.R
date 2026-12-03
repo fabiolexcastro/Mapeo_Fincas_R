@@ -15,8 +15,14 @@ drcl <- './data/output/shp'
 dout <- './data/output/maps'
 dir.create(dout, recursive = T, showWarnings = F)
 
-
 # Rangos ------------------------------------------------------------------
 shts <- c('Rango_Foliar', 'Rango_Suelo', 'Rango_pH')
 shts
 
+map_dfr(.x = shts, .f = function(s){
+  readxl::read_excel(path, sheet = s, col_types = 'text') %>%
+    dplyr::select(ctgr = 1, hexa = 3, 4:last_col()) %>%
+    pivot_longer(-c(ctgr, hexa), names_to = 'vrbl', values_to = 'rnge') %>%
+    drop_na(ctgr, rnge) %>%
+    mutate(vrbl = if(s == 'Rango_pH') paste0(vrbl, '_sue') else vrbl)
+})
