@@ -88,3 +88,6 @@ lte <- sf::st_read(frms$lots[i], quiet = T) %>% sf::st_zm() %>% sf::st_transform
 plot(st_geometry(lte))
 lbl <- sf::st_point_on_surface(lte)
 lbl
+hcd <- shp$Hacienda %>% unique() %>% sort() %>% paste(collapse = ', ')
+hcd
+
