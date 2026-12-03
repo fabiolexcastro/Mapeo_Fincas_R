@@ -190,8 +190,11 @@ fctr <- 4
 ghs <- ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
   geom_histogram(breaks = brks, fill = '#BDDCEB', col = '#9CC4DA', linewidth = 0.3 * fctr, na.rm = T) +
   geom_line(data = nrm, aes(x = vlue, y = frcy), col = 'grey40', linewidth = 0.4 * fctr, na.rm = T) +
-  geom_vline(xintercept = mdn, col = '#4A78B5', linewidth = 0.4 * fctr) 
+  geom_vline(xintercept = mdn, col = '#4A78B5', linewidth = 0.4 * fctr) +
+  annotate('polygon', x = c(ax - az / 2, ax, ax + az / 2, ax), y = c(ay - az, ay - az * 0.6, ay - az, ay), fill = 'black') +
+  annotate('text', x = ax, y = ay + az * 0.45, label = 'N', size = 5, fontface = 'bold') 
 
+ghs
 
 ## Layout
 lgd <- gtable::gtable_filter(ggplotGrob(gmp), 'guide-box')
