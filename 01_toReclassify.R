@@ -111,3 +111,10 @@ map_dfr(.x = rcls, .f = sf::st_drop_geometry, .id = 'name') %>%
   dplyr::select(name, UM, ends_with('_rcl')) %>%
   pivot_longer(-c(name, UM), names_to = 'vrbl', values_to = 'ctgr') %>%
   filter(is.na(ctgr))
+
+## Categorias por variable (todas las fincas)
+ctgr <- map_dfr(.x = rcls, .f = sf::st_drop_geometry, .id = 'name') %>%
+  dplyr::select(ends_with('_rcl')) %>%
+  pivot_longer(everything(), names_to = 'vrbl', values_to = 'ctgr') %>%
+  count(vrbl, ctgr) %>%
+  print(n = Inf)
