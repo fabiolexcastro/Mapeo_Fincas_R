@@ -86,4 +86,5 @@ shp <- sf::st_read(frms$frcl[i], quiet = T)
 plot(st_geometry(shp))
 lte <- sf::st_read(frms$lots[i], quiet = T) %>% sf::st_zm() %>% sf::st_transform(sf::st_crs(shp))
 plot(st_geometry(lte))
-
+lbl <- sf::st_point_on_surface(lte)
+lbl
