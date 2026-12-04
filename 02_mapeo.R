@@ -215,6 +215,11 @@ fpn <- str_replace(fle, '\\.pdf$', '.png')
 png(filename = fpn, width = pgwd, height = pght, units = 'in', res = 300, type = 'cairo')
 grid::grid.newpage()
 grid::grid.rect(gp = grid::gpar(col = 'grey20', lwd = 2, fill = 'white'))
+grid::grid.text(hcd, x = unit(pgwd / 2, 'in'), y = unit(pght - 0.3, 'in'), gp = grid::gpar(fontface = 'bold', fontsize = 16))
+print(ghs, vp = grid::viewport(x = unit(0.2, 'in'), y = unit(4.3, 'in'), width = unit(3.4, 'in'), height = unit(3.6, 'in'), just = c('left', 'bottom')))
+grid::pushViewport(grid::viewport(x = unit(0.2, 'in'), y = unit(0.6, 'in'), width = unit(3.4, 'in'), height = unit(3.4, 'in'), just = c('left', 'bottom')))
+
+
 
 # file.remove('G:/Mi unidad/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/index.lock')
 
