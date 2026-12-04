@@ -57,4 +57,6 @@ vars <- tribble(
   'MO_sue', 'Materia Orgánica (%)',   'MO',    'Fecha_Sue'
 )
 
+# Meses -------------------------------------------------------------------
+mnth <- c('Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre')
 
