@@ -111,6 +111,11 @@ i = j = 1
   ## Tamaño de las etiquetas
   lsl <- ifelse(nrow(lbl) > 60, 35, 40) / mpi * 25.4
   
+  ## Rosa de los vientos
+  az <- pght * 0.035
+  ax <- frms$nx[i] * pgwd
+  ay <- frms$ny[i] * pght - az * 0.6
+  
 # })
 
 
