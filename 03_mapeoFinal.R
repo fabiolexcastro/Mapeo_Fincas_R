@@ -132,6 +132,11 @@ i = j = 1
     tbl <- rnge %>% filter(vrbl == vrb, ctgr %in% shp[[paste0(vrb, '_rcl')]])
     shp$ctgr <- factor(shp[[paste0(vrb, '_rcl')]], levels = tbl$ctgr)
     
+    ## Texto de la leyenda
+    lwd <- (frms$lx1[i] - frms$lx0[i]) * pgwd * 72
+    lht <- (frms$ly1[i] - frms$ly0[i]) * pght * 72
+    nch <- max(nchar(c(tbl$lbel, ttl, hcd)))
+    lsz <- min(lht / (3 * 1.6 + nrow(tbl) * 1.8), lwd / (4 + nch * 0.62), 18 * fctr)
     
   # })
   
