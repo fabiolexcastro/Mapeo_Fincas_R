@@ -64,3 +64,7 @@ mnth <- c('Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agost
 dpis <- 150
 fctr <- 4
 
+lyts <- tribble(
+  ~name,         ~ornt, ~mx0, ~mx1, ~my0, ~my1, ~hx0, ~hx1, ~hy0, ~hy1, ~lx0, ~lx1, ~ly0, ~ly1, ~nx,  ~ny,
+  'Montana',     'P',   0.48, 0.83, 0.04, 0.96, 0.05, 0.57, 0.56, 0.84, 0.04, 0.45, 0.08, 0.48, 0.93, 0.94
+)
