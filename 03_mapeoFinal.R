@@ -195,6 +195,22 @@ i = j = 1
     
     ghs
     
+    ## Pagina mapeo - Organización de elementos
+    lgd <- gtable::gtable_filter(ggplotGrob(gmp), 'guide-box')
+    fpn <- str_replace(fle, '\\.pdf$', '.png')
+    png(filename = fpn, width = pgwd, height = pght, units = 'in', res = dpis, type = 'cairo')
+    grid::grid.newpage()
+    grid::grid.rect(gp = grid::gpar(col = NA, fill = 'white'))
+    print(gmp + theme(legend.position = 'none'), vp = grid::viewport(x = 0, y = 0, width = 1, height = 1, just = c('left', 'bottom')))
+    print(ghs, vp = grid::viewport(x = frms$hx0[i], y = frms$hy0[i], width = frms$hx1[i] - frms$hx0[i], height = frms$hy1[i] - frms$hy0[i], just = c('left', 'bottom')))
+    grid::pushViewport(grid::viewport(x = frms$lx0[i], y = frms$ly0[i], width = frms$lx1[i] - frms$lx0[i], height = frms$ly1[i] - frms$ly0[i], just = c('left', 'bottom')))
+    grid::grid.draw(lgd)
+    grid::popViewport()
+    grid::grid.polygon(x = unit(c(ax - az / 2, ax, ax + az / 2, ax), 'in'), y = unit(c(ay - az, ay - az * 0.6, ay - az, ay), 'in'), gp = grid::gpar(fill = 'black'))
+    grid::grid.text('N', x = unit(ax, 'in'), y = unit(ay + az * 0.35, 'in'), gp = grid::gpar(fontface = 'bold', fontsize = az * 72 * 0.5))
+    grid::grid.rect(gp = grid::gpar(col = 'grey20', lwd = 2 * fctr, fill = NA))
+    dev.off()
+    
     
       
   # })
