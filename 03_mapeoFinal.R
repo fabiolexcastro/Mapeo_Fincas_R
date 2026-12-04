@@ -95,6 +95,9 @@ i = j = 1
   hcd <- shp$Hacienda %>% unique() %>% sort() %>% paste(collapse = ', ')
   hcd <- ifelse(frms$name[i] == 'LN_RR12_T_Z', 'Álamos', hcd)
   
+  ## Tamaño de la página
+  pgwd <- ifelse(frms$ornt[i] == 'P', 34, 44)
+  pght <- ifelse(frms$ornt[i] == 'P', 44, 34)
   
   
 # })
