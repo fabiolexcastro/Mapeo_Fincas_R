@@ -80,3 +80,16 @@ frms
 
 # Falta el layout:
 setdiff(str_remove(basename(list.files(drcl, pattern = '_rcl\\.shp$')), '_rcl\\.shp$'), lyts$name)
+
+# Mapas -------------------------------------------------------------------
+i = j = 1
+
+# maps <- map(.x = 1:nrow(frms), .f = function(i){
+  
+  
+  
+# })
+
+
+
+
