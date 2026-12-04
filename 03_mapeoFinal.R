@@ -120,6 +120,14 @@ i = j = 1
     
     vrb <- vars$vrbl[j]
     
+    ## Titulo 
+    fch <- max(shp[[vars$tipo[j]]], na.rm = T)
+    ttl <- glue('{vars$ttle[j]} - {mnth[lubridate::month(fch)]} {lubridate::year(fch)}')
+    dfl <- glue('{dout}/{frms$name[i]}_{str_remove(vars$tipo[j], "Fecha_")}_{str_sub(mnth[lubridate::month(fch)], 1, 3)}{lubridate::year(fch)}')
+    dir.create(dfl, showWarnings = F)
+    fle <- glue('{dfl}/{frms$name[i]}_{vars$code[j]}_{str_sub(mnth[lubridate::month(fch)], 1, 3)}{lubridate::year(fch)}.pdf')
+    cat('   ', ttl, '\n')
+    
     
   # })
   
