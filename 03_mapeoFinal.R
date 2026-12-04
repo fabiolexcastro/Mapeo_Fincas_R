@@ -68,3 +68,13 @@ lyts <- tribble(
   ~name,         ~ornt, ~mx0, ~mx1, ~my0, ~my1, ~hx0, ~hx1, ~hy0, ~hy1, ~lx0, ~lx1, ~ly0, ~ly1, ~nx,  ~ny,
   'Montana',     'P',   0.48, 0.83, 0.04, 0.96, 0.05, 0.57, 0.56, 0.84, 0.04, 0.45, 0.08, 0.48, 0.93, 0.94
 )
+
+
+# Fincas ------------------------------------------------------------------
+lots <- list.files(dshp, pattern = '_[Ll]otes\\.shp$', recursive = T, full.names = T)
+frms <- tibble(frcl = list.files(drcl, pattern = '_rcl\\.shp$', full.names = T)) %>%
+  mutate(name = str_remove(basename(frcl), '_rcl\\.shp$'),
+         lots = lots[match(name, stri_trans_general(stri_trans_nfc(str_remove(basename(lots), '_[Ll]otes\\.shp$')), 'Latin-ASCII'))]) %>%
+  inner_join(lyts, by = 'name')
+frms
+
