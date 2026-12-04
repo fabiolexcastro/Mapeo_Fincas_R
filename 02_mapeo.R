@@ -210,7 +210,7 @@ ghs <- ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
 ghs
 
 ## Layout
-lgd <- gtable::gtable_filter(ggplotGrob(gmp), 'guide-box')
+lgd <- gtable::gtable_filter(ggplotGrob(gmap), 'guide-box')
 fpn <- str_replace(fle, '\\.pdf$', '.png')
 png(filename = fpn, width = pgwd, height = pght, units = 'in', res = 300, type = 'cairo')
 grid::grid.newpage()
@@ -218,8 +218,14 @@ grid::grid.rect(gp = grid::gpar(col = 'grey20', lwd = 2, fill = 'white'))
 grid::grid.text(hcd, x = unit(pgwd / 2, 'in'), y = unit(pght - 0.3, 'in'), gp = grid::gpar(fontface = 'bold', fontsize = 16))
 print(ghs, vp = grid::viewport(x = unit(0.2, 'in'), y = unit(4.3, 'in'), width = unit(3.4, 'in'), height = unit(3.6, 'in'), just = c('left', 'bottom')))
 grid::pushViewport(grid::viewport(x = unit(0.2, 'in'), y = unit(0.6, 'in'), width = unit(3.4, 'in'), height = unit(3.4, 'in'), just = c('left', 'bottom')))
+grid::grid.draw(lgd)
+grid::popViewport()
+print(gmap + theme(legend.position = 'none'), vp = grid::viewport(x = unit(mpx0, 'in'), y = unit(mpy0, 'in'), width = unit(mpx1 - mpx0, 'in'), height = unit(mpy1 - mpy0, 'in'), just = c('left', 'bottom')))
+dev.off()
 
-
+## Png to geoPDF
+sf::gdal_utils(util = 'translate', source = fpn, destination = fle,
+               options = c('-of', 'PDF', '-a_srs', sf::st_crs(shp)$wkt, '-a_ullr', ullr, '-co', 'DPI=300'))
 
 # file.remove('G:/Mi unidad/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/index.lock')
 
