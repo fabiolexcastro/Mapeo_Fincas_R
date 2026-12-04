@@ -166,6 +166,11 @@ i = j = 1
     dsv <- sd(vls, na.rm = T)
     dgts <- ifelse(diff(brks)[1] < 1, 2, ifelse(diff(brks)[1] < 10, 1, 0))
     
+    ## Distribución normal
+    nrm <- tibble(vlue = seq(rng[1], rng[2], length.out = 200)) %>%
+      mutate(frcy = dnorm(vlue, mean = mdn, sd = dsv),
+             frcy = frcy / max(frcy) * ymax)
+    
   # })
   
 # })
