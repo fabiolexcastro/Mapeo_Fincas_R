@@ -116,6 +116,13 @@ i = j = 1
   ax <- frms$nx[i] * pgwd
   ay <- frms$ny[i] * pght - az * 0.6
   
+  # map(.x = 1:nrow(vars), .f = function(j){
+    
+    vrb <- vars$vrbl[j]
+    
+    
+  # })
+  
 # })
 
 
