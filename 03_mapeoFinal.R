@@ -84,7 +84,7 @@ setdiff(str_remove(basename(list.files(drcl, pattern = '_rcl\\.shp$')), '_rcl\\.
 # Mapas -------------------------------------------------------------------
 i = j = 1
 
-# maps <- map(.x = 1:nrow(frms), .f = function(i){
+maps <- map(.x = 1:nrow(frms), .f = function(i){
   
     cat('Farm: ', frms$name[i], '\n')
   
@@ -116,7 +116,7 @@ i = j = 1
     ax <- frms$nx[i] * pgwd
     ay <- frms$ny[i] * pght - az * 0.6
     
-    # map(.x = 1:nrow(vars), .f = function(j){
+    map(.x = 1:nrow(vars), .f = function(j){
       
       ## Variable
       vrb <- vars$vrbl[j]
@@ -146,7 +146,7 @@ i = j = 1
       gmp <- ggplot() +
         geom_sf(data = shp, aes(fill = ctgr), col = 'black', linewidth = 0.4) +
         geom_sf(data = lte, fill = NA, col = 'grey30', linewidth = 0.25) +
-        geom_sf_text(data = lbl, aes(label = Lote), size = lsl) +
+        geom_sf_text(data = lbl, aes(label = Lote), size = lsl + 8) +
         scale_fill_manual(values = set_names(tbl$hexa, tbl$ctgr), drop = T) +
         coord_sf(xlim = xlm, ylim = ylm, expand = F, datum = NA) +
         labs(x = NULL, y = NULL) +
@@ -215,9 +215,9 @@ i = j = 1
       return(fle)
     
       
-  # })
+  })
   
-# })
+})
 
 
 
