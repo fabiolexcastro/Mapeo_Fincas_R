@@ -138,6 +138,23 @@ i = j = 1
     nch <- max(nchar(c(tbl$lbel, ttl, hcd)))
     lsz <- min(lht / (3 * 1.6 + nrow(tbl) * 1.8), lwd / (4 + nch * 0.62), 18 * fctr)
     
+    ## Mapita
+    gmp <- ggplot() +
+      geom_sf(data = shp, aes(fill = ctgr), col = 'black', linewidth = 0.4) +
+      geom_sf(data = lte, fill = NA, col = 'grey30', linewidth = 0.25) +
+      geom_sf_text(data = lbl, aes(label = Lote), size = lsl, fontface = 'bold') +
+      scale_fill_manual(values = set_names(tbl$hexa, tbl$ctgr), labels = set_names(tbl$lbel, tbl$ctgr), drop = T, name = glue('{hcd}\n{ttl}\nCategorías')) +
+      coord_sf(xlim = xlm, ylim = ylm, expand = F, datum = NA) +
+      labs(x = NULL, y = NULL) +
+      theme_void() +
+      theme(legend.title = element_text(face = 'bold', size = lsz * 1.15, lineheight = 1.1),
+            legend.text = element_text(size = lsz),
+            legend.key.width = unit(lsz * 2.2, 'pt'),
+            legend.key.height = unit(lsz * 1.5, 'pt'),
+            plot.margin = margin(0, 0, 0, 0))
+    
+    gmp
+    
   # })
   
 # })
