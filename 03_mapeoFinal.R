@@ -60,3 +60,6 @@ vars <- tribble(
 # Meses -------------------------------------------------------------------
 mnth <- c('Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre')
 
+# Layout página -----------------------------------------------------------
+
+
