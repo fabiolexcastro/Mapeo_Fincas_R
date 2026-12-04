@@ -78,3 +78,5 @@ frms <- tibble(frcl = list.files(drcl, pattern = '_rcl\\.shp$', full.names = T))
   inner_join(lyts, by = 'name')
 frms
 
+# Falta el layout:
+setdiff(str_remove(basename(list.files(drcl, pattern = '_rcl\\.shp$')), '_rcl\\.shp$'), lyts$name)
