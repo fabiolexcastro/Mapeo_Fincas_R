@@ -1,0 +1,15 @@
+
+# Libraries ---------------------------------------------------------------
+require(pacman)
+pacman::p_load(tidyverse, readxl, sf, glue, stringi)
+
+g <- gc(reset = T)
+rm(list = ls())
+options(scipen = 999, warn = -1)
+
+# Paths -------------------------------------------------------------------
+path <- './data/input/tbl/Bdatos_MasFoods_Automatizacion_Rst.xlsx'
+dshp <- './data/input/shp'
+drcl <- './data/output/shp'
+dout <- './data/output/maps'
+dir.create(dout, recursive = T, showWarnings = F)
