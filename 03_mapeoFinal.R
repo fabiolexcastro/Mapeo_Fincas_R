@@ -86,6 +86,15 @@ i = j = 1
 
 # maps <- map(.x = 1:nrow(frms), .f = function(i){
   
+  cat('Farm: ', frms$name[i], '\n')
+
+  ## UM with the data and lotes for the labels
+  shp <- sf::st_read(frms$frcl[i], quiet = T)
+  lte <- sf::st_read(frms$lots[i], quiet = T) %>% sf::st_zm() %>% sf::st_transform(sf::st_crs(shp))
+  lbl <- sf::st_point_on_surface(lte)
+  hcd <- shp$Hacienda %>% unique() %>% sort() %>% paste(collapse = ', ')
+  hcd <- ifelse(frms$name[i] == 'LN_RR12_T_Z', 'Álamos', hcd)
+  
   
   
 # })
