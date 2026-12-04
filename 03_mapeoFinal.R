@@ -101,7 +101,12 @@ i = j = 1
   bbx <- sf::st_bbox(lte)
   mpi <- max((bbx$xmax - bbx$xmin) / ((frms$mx1[i] - frms$mx0[i]) * pgwd), (bbx$ymax - bbx$ymin) / ((frms$my1[i] - frms$my0[i]) * pght)) * 1.02
   
+  ## Extension del mapa
+  xlm <- mean(c(bbx$xmin, bbx$xmax)) + (c(0, 1) - mean(c(frms$mx0[i], frms$mx1[i]))) * pgwd * mpi
+  ylm <- mean(c(bbx$ymin, bbx$ymax)) + (c(0, 1) - mean(c(frms$my0[i], frms$my1[i]))) * pght * mpi
   
+  ## Coordenadas de las esquinas
+  ullr <- c(xlm[1], ylm[2], xlm[2], ylm[1])
   
 # })
 
