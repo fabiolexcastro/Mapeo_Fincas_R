@@ -66,9 +66,9 @@ fctr <- 4
 
 lyts <- tribble(
   ~name,         ~ornt, ~mx0, ~mx1, ~my0, ~my1, ~hx0, ~hx1, ~hy0, ~hy1, ~lx0, ~lx1, ~ly0, ~ly1, ~nx,  ~ny,
-  'Montana',     'P',   0.48, 0.83, 0.04, 0.96, 0.05, 0.57, 0.56, 0.84, 0.04, 0.45, 0.08, 0.48, 0.93, 0.94
+  'Montana',     'P',   0.48, 0.83, 0.04, 0.96, 0.05, 0.57, 0.56, 0.84, 0.04, 0.45, 0.08, 0.48, 0.93, 0.94,
+  'LN_RR12_T_Z', 'L',   0.02, 0.71, 0.10, 0.97, 0.58, 0.96, 0.07, 0.37, 0.74, 0.97, 0.43, 0.84, 0.82, 0.96
 )
-
 
 # Fincas ------------------------------------------------------------------
 lots <- list.files(dshp, pattern = '_[Ll]otes\\.shp$', recursive = T, full.names = T)
@@ -82,7 +82,7 @@ frms
 setdiff(str_remove(basename(list.files(drcl, pattern = '_rcl\\.shp$')), '_rcl\\.shp$'), lyts$name)
 
 # Mapas -------------------------------------------------------------------
-i = j = 1
+i = 2
 
 maps <- map(.x = 1:nrow(frms), .f = function(i){
   
@@ -92,6 +92,7 @@ maps <- map(.x = 1:nrow(frms), .f = function(i){
     shp <- sf::st_read(frms$frcl[i], quiet = T)
     lte <- sf::st_read(frms$lots[i], quiet = T) %>% sf::st_zm() %>% sf::st_transform(sf::st_crs(shp))
     lbl <- sf::st_point_on_surface(lte)
+    nmbr <- ifelse(frms$name[i] == 'LN_RR12_T_Z', 'Alamos', frms$name[i])
     hcd <- shp$Hacienda %>% unique() %>% sort() %>% paste(collapse = ', ')
     hcd <- ifelse(frms$name[i] == 'LN_RR12_T_Z', 'Álamos', hcd)
     
@@ -124,9 +125,9 @@ maps <- map(.x = 1:nrow(frms), .f = function(i){
       ## Título
       fch <- max(shp[[vars$tipo[j]]], na.rm = T)
       ttl <- glue('{vars$ttle[j]} - {mnth[lubridate::month(fch)]} {lubridate::year(fch)}')
-      dfl <- glue('{dout}/{frms$name[i]}_{str_remove(vars$tipo[j], "Fecha_")}_{str_sub(mnth[lubridate::month(fch)], 1, 3)}{lubridate::year(fch)}')
+      dfl <- glue('{dout}/{nmbr}_{str_remove(vars$tipo[j], "Fecha_")}_{str_sub(mnth[lubridate::month(fch)], 1, 3)}{lubridate::year(fch)}')
       dir.create(dfl, showWarnings = F)
-      fle <- glue('{dfl}/{frms$name[i]}_{vars$code[j]}_{str_sub(mnth[lubridate::month(fch)], 1, 3)}{lubridate::year(fch)}.pdf')
+      fle <- glue('{dfl}/{nmbr}_{vars$code[j]}_{str_sub(mnth[lubridate::month(fch)], 1, 3)}{lubridate::year(fch)}.pdf')
       cat('   ', ttl, '\n')
       
       # Categorías
@@ -146,7 +147,7 @@ maps <- map(.x = 1:nrow(frms), .f = function(i){
       gmp <- ggplot() +
         geom_sf(data = shp, aes(fill = ctgr), col = 'black', linewidth = 0.4) +
         geom_sf(data = lte, fill = NA, col = 'grey30', linewidth = 0.25) +
-        geom_sf_text(data = lbl, aes(label = Lote), size = lsl + 8) +
+        geom_sf_text(data = lbl, aes(label = Lote), size = lsl + 5) +
         scale_fill_manual(values = set_names(tbl$hexa, tbl$ctgr), drop = T) +
         coord_sf(xlim = xlm, ylim = ylm, expand = F, datum = NA) +
         labs(x = NULL, y = NULL) +
