@@ -98,6 +98,9 @@ i = j = 1
   ## Tamaño de la página
   pgwd <- ifelse(frms$ornt[i] == 'P', 34, 44)
   pght <- ifelse(frms$ornt[i] == 'P', 44, 34)
+  bbx <- sf::st_bbox(lte)
+  mpi <- max((bbx$xmax - bbx$xmin) / ((frms$mx1[i] - frms$mx0[i]) * pgwd), (bbx$ymax - bbx$ymin) / ((frms$my1[i] - frms$my0[i]) * pght)) * 1.02
+  
   
   
 # })
