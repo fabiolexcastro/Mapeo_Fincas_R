@@ -108,6 +108,9 @@ i = j = 1
   ## Coordenadas de las esquinas
   ullr <- c(xlm[1], ylm[2], xlm[2], ylm[1])
   
+  ## Tamaño de las etiquetas
+  lsl <- ifelse(nrow(lbl) > 60, 35, 40) / mpi * 25.4
+  
 # })
 
 
