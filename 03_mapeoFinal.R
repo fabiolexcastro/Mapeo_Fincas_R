@@ -211,6 +211,12 @@ i = j = 1
     grid::grid.rect(gp = grid::gpar(col = 'grey20', lwd = 2 * fctr, fill = NA))
     dev.off()
     
+    ### PNG a GeoPDF
+    sf::gdal_utils(util = 'translate', source = fpn, destination = fle,
+                   options = c('-of', 'PDF', '-a_srs', sf::st_crs(shp)$wkt, '-a_ullr', ullr, '-co', glue('DPI={dpis}')))
+    file.remove(fpn)
+    return(fle)
+    
     
       
   # })
