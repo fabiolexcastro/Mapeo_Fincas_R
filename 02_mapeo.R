@@ -195,7 +195,7 @@ ghs <- ggplot(data = tibble(vlue = vls), aes(x = vlue)) +
   scale_x_continuous(breaks = brks, labels = format(round(brks, dgts), nsmall = dgts)) +
   scale_y_continuous(breaks = unique(floor(pretty(c(0, ymax))))) +
   coord_cartesian(xlim = rng, ylim = c(0, ymax * 1.03), expand = F) +
-  labs(x = vars$ttle[j], y = 'Frecuencia', title = glue('Distribución de {vars$ttle[j]}')) +
+  labs(x = vars$ttle[j], y = 'Count', title = glue('Distribución de {vars$ttle[j]}')) +
   theme_minimal(base_size = 10 * fctr) +
   theme(plot.title = element_text(hjust = 0.5),
         legend.position = 'bottom',
@@ -211,6 +211,9 @@ ghs
 
 ## Layout
 lgd <- gtable::gtable_filter(ggplotGrob(gmp), 'guide-box')
+fpn <- str_replace(fle, '\\.pdf$', '.png')
+png(filename = fpn, width = pgwd, height = pght, units = 'in', res = 300, type = 'cairo')
+
 
 # file.remove('G:/Mi unidad/Class/2026/07 Carlos Garcia/workspace_R/Mapeo_Fincas_R/.git/index.lock')
 
