@@ -67,7 +67,13 @@ fctr <- 4
 lyts <- tribble(
   ~name,         ~ornt, ~mx0, ~mx1, ~my0, ~my1, ~hx0, ~hx1, ~hy0, ~hy1, ~lx0, ~lx1, ~ly0, ~ly1, ~nx,  ~ny,
   'Montana',     'P',   0.48, 0.83, 0.04, 0.96, 0.05, 0.57, 0.56, 0.84, 0.04, 0.45, 0.08, 0.48, 0.93, 0.94,
-  'LN_RR12_T_Z', 'L',   0.02, 0.71, 0.10, 0.97, 0.58, 0.96, 0.07, 0.37, 0.74, 0.97, 0.43, 0.84, 0.82, 0.96
+  'LN_RR12_T_Z', 'L',   0.02, 0.71, 0.10, 0.97, 0.58, 0.96, 0.07, 0.37, 0.74, 0.97, 0.43, 0.84, 0.82, 0.96,
+  'Bejucal',     'L',   0.06, 0.88, 0.53, 0.86, 0.47, 0.92, 0.09, 0.38, 0.03, 0.44, 0.05, 0.47, 0.95, 0.95,
+  'Jacho',       'L',   0.04, 0.89, 0.08, 0.70, 0.53, 0.91, 0.61, 0.91, 0.03, 0.50, 0.72, 0.97, 0.96, 0.96,
+  'Julia0102',   'L',   0.52, 0.95, 0.05, 0.96, 0.05, 0.48, 0.20, 0.50, 0.04, 0.50, 0.55, 0.96, 0.91, 0.96,
+  'Konita',      'P',   0.69, 0.88, 0.07, 0.91, 0.10, 0.64, 0.09, 0.33, 0.05, 0.64, 0.38, 0.92, 0.94, 0.94,
+  'Mariazita12', 'L',   0.51, 0.94, 0.04, 0.97, 0.04, 0.52, 0.54, 0.95, 0.04, 0.50, 0.05, 0.50, 0.97, 0.93,
+  'Martinica1',  'L',   0.34, 0.94, 0.03, 0.86, 0.04, 0.55, 0.48, 0.93, 0.03, 0.33, 0.04, 0.44, 0.93, 0.97
 )
 
 # Fincas ------------------------------------------------------------------
@@ -82,7 +88,6 @@ frms
 setdiff(str_remove(basename(list.files(drcl, pattern = '_rcl\\.shp$')), '_rcl\\.shp$'), lyts$name)
 
 # Mapas -------------------------------------------------------------------
-i = 2
 
 maps <- map(.x = 1:nrow(frms), .f = function(i){
   
@@ -95,6 +100,7 @@ maps <- map(.x = 1:nrow(frms), .f = function(i){
     nmbr <- ifelse(frms$name[i] == 'LN_RR12_T_Z', 'Alamos', frms$name[i])
     hcd <- shp$Hacienda %>% unique() %>% sort() %>% paste(collapse = ', ')
     hcd <- ifelse(frms$name[i] == 'LN_RR12_T_Z', 'Álamos', hcd)
+    print(hcd)
     
     ## Tamaño de la página
     pgwd <- ifelse(frms$ornt[i] == 'P', 34, 44)
@@ -179,7 +185,7 @@ maps <- map(.x = 1:nrow(frms), .f = function(i){
         scale_x_continuous(breaks = brks, labels = format(round(brks, dgts), nsmall = dgts)) +
         scale_y_continuous(breaks = unique(floor(pretty(c(0, ymax))))) +
         coord_cartesian(xlim = rng, ylim = c(0, ymax * 1.03), expand = F) +
-        labs(x = vars$ttle[j], y = 'Frecuencia', title = glue('Distribución de {vars$ttle[j]}')) +
+        labs(x = vars$ttle[j], y = 'Count', title = glue('Distribución de {vars$ttle[j]}')) +
         theme_minimal(base_size = 10 * fctr) +
         theme(plot.title = element_text(hjust = 0.5),
               legend.position = 'bottom',
